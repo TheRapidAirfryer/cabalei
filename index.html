@@ -13,7 +13,7 @@
    IDEA: la caja de cartón kraft atada con cordel y la etiqueta redonda que acompaña cada pedido.
    PICTURE: la foto real de la tarta vasca dentro de un marco kraft, con cordel y la etiqueta "¡Qué lo disfrutes!".
    COLOUR and TYPE: paleta de la marca: crema #F3E8D8 60%, café #795B48 30%, rosa empolvado #D9B8B4 y dorado #C5A46D 10%; Cormorant (como el logo), Nunito Sans, Yellowtail solo para la etiqueta.
-   LAYOUT: portada a dos columnas, catálogo en fichas grandes, armador de pedido en una columna con total en vivo. */
+   LAYOUT: portada a dos columnas, catálogo como tarjetas de tienda en línea con carrito, armador de pedido en una columna con total en vivo. */
 :root{color-scheme:light;
 --bg:#F3E8D8;--ink:#4a3428;--brand:#795B48;--soft:#795B48;
 --blush:#ecd8d0;--kraft:#C5A46D;--kraft2:#dcc394;--gold:#C5A46D;--rose:#D9B8B4;
@@ -66,17 +66,36 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 /* catalog */
 .cat{background:var(--blush)}
 .cat-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,36px)}
-.prod{background:var(--card);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 20px 40px -30px rgba(58,34,25,.5)}
-.prod figure{margin:0;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2.4vw,28px)}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.prod:hover{box-shadow:0 22px 40px -26px rgba(74,52,40,.55);transform:translateY(-3px)}
+.prod figure{margin:0;position:relative;background:var(--blush)}
 .prod img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.prod figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:3px 10px;border-radius:99px}
-.prod .body{padding:24px clamp(20px,3vw,30px) 28px;display:flex;flex-direction:column;gap:6px}
-.prod .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.price{font:700 30px/1 "Cormorant Garamond",serif;white-space:nowrap;color:var(--brand);border-bottom:2px solid var(--gold);padding-bottom:2px}
-.prod p{margin:6px 0 16px;color:var(--soft)}
-.prod .btn{margin-top:auto;align-self:start}
-.badge{font-size:13px;font-weight:700;background:var(--rose);color:#4a3428;border:0;padding:3px 10px;border-radius:99px;color:var(--soft)}
+.prod .badge{position:absolute;left:12px;top:12px}
+.prod .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.prod .kind{font-size:13px;font-weight:700;color:var(--gold)}
+.prod h3{font-size:24px}
+.prod .desc{margin:4px 0 0;font-size:15px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod.open .desc{display:block}
+.more{align-self:start;background:none;border:0;padding:6px 0;min-height:32px;font:600 14px "Nunito Sans",sans-serif;color:var(--brand);text-decoration:underline;cursor:pointer}
+.prod .foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font:700 28px/1 "Cormorant Garamond",serif;white-space:nowrap;color:var(--brand)}
+.price small{display:block;font:500 12px "Nunito Sans",sans-serif;color:var(--soft);margin-top:4px}
+.add{display:flex;gap:8px;align-items:center;margin-top:12px}
+.add .step button{width:40px;height:40px}
+.add .btn{flex:1;min-height:44px;padding:0 14px;font-size:15px}
+.add .btn.in{background:var(--gold);color:#3a2a1f}
+.badge{font-size:12px;font-weight:700;background:var(--rose);color:#4a3428;padding:4px 10px;border-radius:99px}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--brand);color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+.cartbtn svg{width:22px;height:22px}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--brand);color:var(--bg);font-size:12px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:var(--brand);color:var(--bg);box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}
+.bar.on{display:flex}
+.bar a{background:var(--bg);color:var(--brand);border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(min-width:861px){.bar{display:none!important}}
+@media(max-width:860px){footer{padding-bottom:96px}}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);opacity:0;z-index:7;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 /* order */
 .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
@@ -115,6 +134,7 @@ footer small{color:#e8d8c4}
   <symbol id="wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></symbol>
   <symbol id="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></symbol>
   <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 
@@ -122,7 +142,7 @@ footer small{color:#e8d8c4}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="CABALEI, inicio"><svg width="34" height="34"><use href="#whisk"/></svg><span><b>CABALEI</b><small>Repostería artesanal</small></span></a>
     <div class="links"><a href="#nosotros">Nosotros</a><a href="#catalogo">Catálogo</a><a href="#pedidos">Pedidos</a><a href="#contacto">Contacto</a></div>
-    <a class="btn" href="#pedidos">Haz tu pedido</a>
+    <a class="cartbtn" href="#pedidos" aria-label="Ver mi pedido"><svg><use href="#cart"/></svg>Mi pedido <span class="count" id="count">0</span></a>
   </div>
 </nav>
 
@@ -197,14 +217,16 @@ footer small{color:#e8d8c4}
     <small>Repostería artesanal · Fotografías originales de CABALEI · © <span id="yr"></span></small>
   </div>
 </footer>
+<div class="bar" id="bar"><span id="barTxt"></span><a href="#pedidos">Ver pedido</a></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const P=[
- {id:'vasca',n:'Tarta de Queso Vasca',p:1200,img:'img/tarta-vasca.jpg',b:'La estrella de la casa',
+ {id:'vasca',k:'Tartas',n:'Tarta de Queso Vasca',p:1200,img:'img/tarta-vasca.jpg',b:'La estrella de la casa',
   d:'Cremosa, dorada y con ese sabor único que se funde en el paladar. El postre estrella de la casa, horneada al estilo tradicional vasco.',
   alt:'Tarta de queso vasca con fresas y arándanos'},
- {id:'manzana',n:'Pie de Manzana Artesanal',p:800,img:'img/pie-manzana.jpg',b:'Con enrejado de masa',
+ {id:'manzana',k:'Pies',n:'Pie de Manzana Artesanal',p:800,img:'img/pie-manzana.jpg',b:'Con enrejado de masa',
   d:'Masa artesanal de mantequilla, dorada y crujiente, rellena de finas láminas de manzana roja y verde, delicadamente especiadas con canela y notas aromáticas. Coronado con un delicado enrejado de masa, horneado hasta alcanzar un hermoso tono dorado.',
   alt:'Pie de manzana con enrejado de masa dentro de su caja'}
 ];
@@ -214,15 +236,21 @@ const q={};P.forEach(x=>q[x.id]=0);
 try{const s=JSON.parse(localStorage.getItem('cabalei-q')||'{}');for(const k in s)if(k in q)q[k]=Math.max(0,Math.min(20,s[k]|0))}catch(e){}
 
 document.getElementById('grid').innerHTML=P.map(x=>`
- <article class="prod">
-  <figure><img src="${x.img}" alt="${x.alt}" loading="lazy" width="900" height="900"><figcaption>Foto original</figcaption></figure>
+ <article class="prod" id="p-${x.id}">
+  <figure><img src="${x.img}" alt="${x.alt}" loading="lazy" width="900" height="900"><span class="badge">${x.b}</span></figure>
   <div class="body">
-   <span class="badge" style="align-self:start">${x.b}</span>
-   <div class="row" style="margin-top:10px"><h3>${x.n}</h3><span class="price">${L(x.p)}</span></div>
-   <p>${x.d}</p>
-   <button class="btn" type="button" data-add="${x.id}">Agregar al pedido</button>
+   <span class="kind">${x.k}</span>
+   <h3>${x.n}</h3>
+   <p class="desc">${x.d}</p>
+   <button class="more" type="button" data-more="${x.id}" aria-expanded="false">Ver más</button>
+   <div class="foot"><span class="price">${L(x.p)}<small>Pieza entera</small></span></div>
+   <div class="add">
+    <div class="step"><button type="button" data-c="-1" data-id="${x.id}" aria-label="Menos">−</button><output id="c-${x.id}">1</output><button type="button" data-c="1" data-id="${x.id}" aria-label="Más">+</button></div>
+    <button class="btn" type="button" data-add="${x.id}" id="b-${x.id}"><svg width="18" height="18"><use href="#cart"/></svg>Agregar</button>
+   </div>
   </div>
  </article>`).join('');
+const pick={};P.forEach(x=>pick[x.id]=1);
 
 const items=document.getElementById('items');
 items.innerHTML=P.map(x=>`
@@ -234,14 +262,22 @@ const msg=document.getElementById('msg');
 function render(){
  let t=0;P.forEach(x=>{document.getElementById('q-'+x.id).textContent=q[x.id];t+=q[x.id]*x.p});
  document.getElementById('total').textContent=L(t);
+ const n=P.reduce((a,x)=>a+q[x.id],0);document.getElementById('count').textContent=n;
+ document.getElementById('bar').classList.toggle('on',n>0);
+ document.getElementById('barTxt').textContent=n+(n===1?' postre · ':' postres · ')+L(t);
+ P.forEach(x=>{const b=document.getElementById('b-'+x.id);b.classList.toggle('in',q[x.id]>0);
+  b.lastChild.textContent=q[x.id]>0?'En tu pedido ('+q[x.id]+')':'Agregar'});
  try{localStorage.setItem('cabalei-q',JSON.stringify(q))}catch(e){}
 }
 items.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
  q[b.dataset.id]=Math.max(0,Math.min(20,q[b.dataset.id]+(+b.dataset.d)));msg.textContent='';render()});
-document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;
- q[b.dataset.add]=Math.min(20,q[b.dataset.add]+1);render();
- msg.textContent='Agregado: '+P.find(x=>x.id===b.dataset.add).n+'.';
- document.getElementById('pedidos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+let tt;const toast=document.getElementById('toast');
+document.getElementById('grid').addEventListener('click',e=>{
+ const m=e.target.closest('[data-more]');if(m){const c=document.getElementById('p-'+m.dataset.more);const o=c.classList.toggle('open');m.textContent=o?'Ver menos':'Ver más';m.setAttribute('aria-expanded',o);return}
+ const c=e.target.closest('[data-c]');if(c){const id=c.dataset.id;pick[id]=Math.max(1,Math.min(20,pick[id]+(+c.dataset.c)));document.getElementById('c-'+id).textContent=pick[id];return}
+ const b=e.target.closest('[data-add]');if(!b)return;const id=b.dataset.add;
+ q[id]=Math.min(20,q[id]+pick[id]);pick[id]=1;document.getElementById('c-'+id).textContent=1;render();msg.textContent='';
+ toast.textContent='Agregado a tu pedido: '+P.find(x=>x.id===id).n;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)});
 
 function text(){
  const sel=P.filter(x=>q[x.id]>0);if(!sel.length)return null;
