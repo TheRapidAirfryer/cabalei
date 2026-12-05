@@ -302,11 +302,15 @@ $('mAdd').onclick=()=>{q[cur.id]=Math.min(20,q[cur.id]+mq);render();msg.textCont
 function text(){
  const sel=P.filter(x=>q[x.id]>0);if(!sel.length)return null;
  const v=id=>document.getElementById(id).value.trim();
- let t=0;const lines=sel.map(x=>{t+=q[x.id]*x.p;return `• ${q[x.id]} × ${x.n} (${L(q[x.id]*x.p)})`});
- let s='¡Hola CABALEI! Quiero hacer un pedido:\n'+lines.join('\n')+`\nTotal estimado: ${L(t)}`;
- if(v('nombre'))s+='\nNombre: '+v('nombre');
- if(v('fecha')){const[y,m,d]=v('fecha').split('-');s+=`\nPara el: ${d}/${m}/${y}`}
- if(v('nota'))s+='\nNotas: '+v('nota');
+ let t=0;const lines=sel.map(x=>{const st=q[x.id]*x.p;t+=st;return `• ${q[x.id]} × ${x.n}: ${H(st)}`});
+ const nom=v('nombre').replace(/\s+/g,' ').replace(/(^|\s)(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());
+ let s='¡Hola, CABALEI! 👋\nMe gustaría hacer un pedido:\n\n🧁 *Mi pedido*\n'+lines.join('\n')+`\n\n💰 *Total estimado:* ${H(t)}`;
+ const det=[];
+ if(nom)det.push('👤 *Nombre:* '+nom);
+ if(v('fecha')){const[y,m,d]=v('fecha').split('-').map(Number);let f=new Date(y,m-1,d).toLocaleDateString('es-HN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});f=f[0].toUpperCase()+f.slice(1);det.push('📅 *Fecha de entrega:* '+f)}
+ if(v('nota'))det.push('📝 *Notas:* '+v('nota').replace(/\s*\n\s*/g,' '));
+ if(det.length)s+='\n\n'+det.join('\n');
+ s+='\n\n¿Me confirman disponibilidad y forma de pago? ¡Muchas gracias!';
  return s;
 }
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
