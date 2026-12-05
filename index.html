@@ -14,11 +14,10 @@
    PICTURE: la foto real de la tarta vasca dentro de un marco kraft, con cordel y la etiqueta "¡Qué lo disfrutes!".
    COLOUR and TYPE: paleta de la marca: crema #F3E8D8 60%, café #795B48 30%, rosa empolvado #D9B8B4 y dorado #C5A46D 10%; Cormorant (como el logo), Nunito Sans, Yellowtail solo para la etiqueta.
    LAYOUT: portada a dos columnas, catálogo en fichas grandes, armador de pedido en una columna con total en vivo. */
-:root{color-scheme:light dark;
---bg:light-dark(#F3E8D8,#231a14);--ink:light-dark(#4a3428,#F3E8D8);--brand:light-dark(#795B48,#e6d3bd);--soft:light-dark(#795B48,#cdb8a6);
---blush:light-dark(#ecd8d0,#2e221b);--kraft:light-dark(#C5A46D,#8f7448);--kraft2:light-dark(#dcc394,#5e4a30);--gold:#C5A46D;--rose:#D9B8B4;
---card:light-dark(#fbf5ec,#2b2019);--line:light-dark(#e2d0bb,#3f3127);--acc:light-dark(#795B48,#D9B8B4);--acc-ink:light-dark(#F3E8D8,#231a14)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#F3E8D8;--ink:#4a3428;--brand:#795B48;--soft:#795B48;
+--blush:#ecd8d0;--kraft:#C5A46D;--kraft2:#dcc394;--gold:#C5A46D;--rose:#D9B8B4;
+--card:#fbf5ec;--line:#e2d0bb;--acc:#795B48;--acc-ink:#F3E8D8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -99,7 +98,7 @@ textarea{min-height:90px;resize:vertical}
 .contact li{display:flex;gap:12px;align-items:center}
 .contact svg{width:26px;height:26px;flex:none;color:var(--gold)}
 .contact a{font-weight:700;overflow-wrap:anywhere}
-.ph{background:light-dark(#efe0c4,#3a2f18);border-radius:6px;padding:0 6px;font-weight:600}
+.ph{background:#efe0c4;border-radius:6px;padding:0 6px;font-weight:600}
 footer{background:#795B48;color:#F3E8D8}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer .logo b{color:#F3E8D8}
