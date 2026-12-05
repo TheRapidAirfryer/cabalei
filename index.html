@@ -114,7 +114,13 @@ textarea{min-height:90px;resize:vertical}
 .contact a{font-weight:700;overflow-wrap:anywhere}
 .ph{background:#efe0c4;border-radius:6px;padding:0 6px;font-weight:600}
 footer{background:#795B48;color:#F3E8D8}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 48px;align-items:start}
+footer .contact{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+footer .contact svg{color:#C5A46D}
+footer .contact a{color:#fff}
+footer .ph{background:rgba(255,255,255,.14);color:#F3E8D8}
+footer .fcopy{margin-top:32px;padding-top:18px;border-top:1px solid rgba(243,232,216,.25)}
+@media(max-width:700px){footer .fgrid,footer .contact{grid-template-columns:minmax(0,1fr)}}
 footer .logo b{color:#F3E8D8}
 footer small{color:#e8d8c4}
 @media(max-width:820px){.hero .wrap,.about .wrap,.order .wrap{grid-template-columns:minmax(0,1fr)}.box{max-width:520px;margin:0 auto}}
@@ -178,15 +184,9 @@ footer small{color:#e8d8c4}
 
 <section class="order band" id="pedidos">
   <div class="wrap">
-    <div id="contacto">
+    <div>
       <h2>Haz tu pedido</h2>
       <p style="margin-top:20px">Elige tus postres, dinos para cuándo los necesitas y te enviamos la confirmación por WhatsApp. Los pedidos se preparan por encargo.</p>
-      <ul class="contact">
-        <li><svg><use href="#wa"/></svg><span>WhatsApp: <a href="https://wa.me/50496062861" target="_blank" rel="noopener">+504 9606-2861</a></span></li>
-        <li><svg><use href="#ig"/></svg><span>Instagram: <a href="https://www.instagram.com/r_cabalei/" target="_blank" rel="noopener">@r_cabalei</a></span></li>
-        <li><svg><use href="#pin"/></svg><span>Zona de entrega: <span class="ph">por confirmar</span></span></li>
-        <li><svg><use href="#clock"/></svg><span>Horario y anticipación: <span class="ph">por confirmar</span></span></li>
-      </ul>
     </div>
     <form class="panel" id="form" novalidate>
       <div id="items"></div>
@@ -205,11 +205,17 @@ footer small{color:#e8d8c4}
   </div>
 </section>
 
-<footer class="band">
-  <div class="wrap">
-    <span class="logo"><svg width="30" height="30"><use href="#whisk"/></svg><b>CABALEI</b></span>
-    <small>© <span id="yr"></span> CABALEI. Todos los derechos reservados.</small>
+<footer class="band" id="contacto">
+  <div class="wrap fgrid">
+    <div><span class="logo"><svg width="30" height="30"><use href="#whisk"/></svg><b>CABALEI</b></span><small style="display:block;margin-top:8px">Repostería artesanal</small></div>
+    <ul class="contact">
+      <li><svg><use href="#wa"/></svg><span>WhatsApp: <a href="https://wa.me/50496062861" target="_blank" rel="noopener">+504 9606-2861</a></span></li>
+      <li><svg><use href="#ig"/></svg><span>Instagram: <a href="https://www.instagram.com/r_cabalei/" target="_blank" rel="noopener">@r_cabalei</a></span></li>
+      <li><svg><use href="#pin"/></svg><span>Zona de entrega: <span class="ph">por confirmar</span></span></li>
+      <li><svg><use href="#clock"/></svg><span>Horario: <span class="ph">por confirmar</span></span></li>
+    </ul>
   </div>
+  <div class="wrap fcopy"><small>© <span id="yr"></span> CABALEI. Todos los derechos reservados.</small></div>
 </footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
  <div class="sheet">
