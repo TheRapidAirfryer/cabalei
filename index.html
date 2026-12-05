@@ -197,14 +197,12 @@ footer small{color:#e8d8c4}
       <p style="margin-top:20px">Elige tus postres, dinos para cuándo los necesitas y te enviamos la confirmación por WhatsApp. Los pedidos se preparan por encargo.</p>
     </div>
     <form class="panel" id="form" novalidate>
-      <div id="items"></div>
-      <div class="total"><span>Total estimado</span><output id="total">L 0</output></div>
-      <div class="two">
+      <div class="two" style="margin-top:-14px">
         <div><label for="nombre">Tu nombre</label><input id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
         <div><label for="fecha">¿Para qué fecha?</label><input id="fecha" type="date"></div>
       </div>
-      <label for="nota">Notas (opcional)</label>
-      <textarea id="nota" placeholder="Dedicatoria, dirección de entrega, alergias…"></textarea>
+      <label for="nota">¿Qué te gustaría pedir?</label>
+      <textarea id="nota" placeholder="Por ejemplo: 1 tarta de queso vasca, con dedicatoria «Feliz cumpleaños». Entrega en…"></textarea>
       <div class="actions">
         <button class="btn" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>Enviar por WhatsApp</button>
       </div>
@@ -264,19 +262,7 @@ document.getElementById('grid').innerHTML=P.map(x=>`
  </button>`).join('');
 
 
-const items=document.getElementById('items');
-items.innerHTML=P.map(x=>`
- <div class="item"><div><b>${x.n}</b><span class="muted small">${L(x.p)} c/u</span></div>
-  <div class="step"><button type="button" data-d="-1" data-id="${x.id}" aria-label="Quitar uno de ${x.n}">−</button><output id="q-${x.id}">0</output><button type="button" data-d="1" data-id="${x.id}" aria-label="Agregar uno de ${x.n}">+</button></div>
- </div>`).join('');
-
 const msg=document.getElementById('msg');
-function render(){
- let t=0;P.forEach(x=>{document.getElementById('q-'+x.id).textContent=q[x.id];t+=q[x.id]*x.p});
- document.getElementById('total').textContent=L(t);
-}
-items.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
- q[b.dataset.id]=Math.max(0,Math.min(20,q[b.dataset.id]+(+b.dataset.d)));msg.textContent='';render()});
 const M=document.getElementById('modal');let cur=null,mq=1,last=null;
 const $=id=>document.getElementById(id);
 function openP(id){cur=P.find(x=>x.id===id);mq=1;last=document.activeElement;
@@ -295,28 +281,25 @@ $('mAdd').onclick=()=>{
  document.body.appendChild(a);a.click();a.remove();closeP()};
 
 function text(){
- const sel=P.filter(x=>q[x.id]>0);if(!sel.length)return null;
  const v=id=>document.getElementById(id).value.trim();
- let t=0;const lines=sel.map(x=>{const st=q[x.id]*x.p;t+=st;return `• ${q[x.id]} × ${x.n}: ${H(st)}`});
+ if(!v('nota'))return null;
  const nom=v('nombre').replace(/\s+/g,' ').replace(/(^|\s)(\p{L})/gu,(m,a,c)=>a+c.toUpperCase());
- let s='¡Hola, CABALEI! 👋\nMe gustaría hacer un pedido:\n\n🧁 *Mi pedido*\n'+lines.join('\n')+`\n\n💰 *Total estimado:* ${H(t)}`;
+ let s='¡Hola, CABALEI! 👋\nMe gustaría hacer un pedido:\n\n🧁 *Mi pedido:* '+v('nota').replace(/\s*\n\s*/g,' ');
  const det=[];
  if(nom)det.push('👤 *Nombre:* '+nom);
  if(v('fecha')){const[y,m,d]=v('fecha').split('-').map(Number);let f=new Date(y,m-1,d).toLocaleDateString('es-HN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});f=f[0].toUpperCase()+f.slice(1);det.push('📅 *Fecha de entrega:* '+f)}
- if(v('nota'))det.push('📝 *Notas:* '+v('nota').replace(/\s*\n\s*/g,' '));
  if(det.length)s+='\n\n'+det.join('\n');
  s+='\n\n¿Me confirman disponibilidad y forma de pago? ¡Muchas gracias!';
  return s;
 }
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
- const s=text();if(!s){msg.textContent='Agrega al menos un postre para enviar tu pedido.';return}
+ const s=text();if(!s){msg.textContent='Cuéntanos qué te gustaría pedir.';document.getElementById('nota').focus();return}
  const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(s);a.target='_blank';a.rel='noopener';
  document.body.appendChild(a);a.click();a.remove();
  msg.textContent='Se abrió WhatsApp con tu pedido listo. Si no se abrió, escríbenos al +504 9606-2861.'});
 const f=document.getElementById('fecha');const n=new Date();n.setDate(n.getDate()+1);
 f.min=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
 document.getElementById('yr').textContent=new Date().getFullYear();
-render();
 }
 </script>
 </body>
