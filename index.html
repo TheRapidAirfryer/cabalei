@@ -98,14 +98,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 /* order */
 .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .item b{display:block}
 .step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:99px}
 .step button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:99px}
 .step button:hover{background:var(--blush)}
 .step output{width:30px;text-align:center;font-weight:700}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px;font-weight:700}
-.total output{font:700 34px/1 "Cormorant Garamond",serif;white-space:nowrap}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 input,textarea{width:100%;font:16px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
 textarea{min-height:90px;resize:vertical}
@@ -194,7 +191,7 @@ footer small{color:#e8d8c4}
   <div class="wrap">
     <div>
       <h2>Haz tu pedido</h2>
-      <p style="margin-top:20px">Elige tus postres, dinos para cuándo los necesitas y te enviamos la confirmación por WhatsApp. Los pedidos se preparan por encargo.</p>
+      <p style="margin-top:20px">Cuéntanos qué te gustaría pedir y para cuándo, y te confirmamos por WhatsApp. Los pedidos se preparan por encargo.</p>
     </div>
     <form class="panel" id="form" novalidate>
       <div class="two" style="margin-top:-14px">
