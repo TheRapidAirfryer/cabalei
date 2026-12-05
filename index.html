@@ -199,7 +199,6 @@ footer small{color:#e8d8c4}
       <textarea id="nota" placeholder="Dedicatoria, dirección de entrega, alergias…"></textarea>
       <div class="actions">
         <button class="btn" type="submit"><svg width="20" height="20"><use href="#wa"/></svg>Enviar por WhatsApp</button>
-        <button class="btn ghost" type="button" id="copy">Copiar pedido</button>
       </div>
       <p class="note" id="msg" role="status"></p>
     </form>
@@ -299,11 +298,7 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
  const s=text();if(!s){msg.textContent='Agrega al menos un postre para enviar tu pedido.';return}
  const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(s);a.target='_blank';a.rel='noopener';
  document.body.appendChild(a);a.click();a.remove();
- msg.textContent='Se abrió WhatsApp con tu pedido listo. Si no se abrió, usa “Copiar pedido” y envíalo al +504 9606-2861.'});
-document.getElementById('copy').addEventListener('click',async()=>{
- const s=text();if(!s){msg.textContent='Agrega al menos un postre para copiar tu pedido.';return}
- try{await navigator.clipboard.writeText(s);msg.textContent='Pedido copiado. Pégalo en WhatsApp al +504 9606-2861.'}
- catch(e){msg.textContent='No se pudo copiar automáticamente.'}});
+ msg.textContent='Se abrió WhatsApp con tu pedido listo. Si no se abrió, escríbenos al +504 9606-2861.'});
 const f=document.getElementById('fecha');const n=new Date();n.setDate(n.getDate()+1);
 f.min=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
 document.getElementById('yr').textContent=new Date().getFullYear();
