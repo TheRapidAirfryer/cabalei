@@ -122,6 +122,10 @@ footer .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap
 footer .contact{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
 footer .contact svg{color:#C5A46D}
 footer .contact a{color:#fff}
+footer .cl{display:flex;align-items:center;gap:12px;text-decoration:none;padding:8px 14px 8px 10px;margin:-8px 0 -8px -10px;border-radius:12px;min-height:44px;transition:background .2s}
+footer .cl:hover{background:rgba(255,255,255,.12)}
+footer .cl span{display:flex;flex-direction:column;line-height:1.25;font-weight:400;color:#e8d8c4;font-size:14px}
+footer .cl b{color:#fff;font-size:17px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C5A46D}
 footer .ph{background:rgba(255,255,255,.14);color:#F3E8D8}
 footer .fcopy{margin-top:32px;padding-top:18px;border-top:1px solid rgba(243,232,216,.25)}
 @media(max-width:700px){footer .fgrid,footer .contact{grid-template-columns:minmax(0,1fr)}}
@@ -213,8 +217,8 @@ footer small{color:#e8d8c4}
   <div class="wrap fgrid">
     <div><span class="logo"><svg width="30" height="30"><use href="#whisk"/></svg><b>CABALEI</b></span><small style="display:block;margin-top:8px">Repostería artesanal</small></div>
     <ul class="contact">
-      <li><svg><use href="#wa"/></svg><span>WhatsApp: <a href="https://wa.me/50496062861" target="_blank" rel="noopener">+504 9606-2861</a></span></li>
-      <li><svg><use href="#ig"/></svg><span>Instagram: <a href="https://www.instagram.com/r_cabalei/" target="_blank" rel="noopener">@r_cabalei</a></span></li>
+      <li><a class="cl" href="https://wa.me/50496062861" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp<b>+504 9606-2861</b></span></a></li>
+      <li><a class="cl" href="https://www.instagram.com/r_cabalei/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span>Instagram<b>@r_cabalei</b></span></a></li>
       <li><svg><use href="#pin"/></svg><span>Zona de entrega: <span class="ph">por confirmar</span></span></li>
       <li><svg><use href="#clock"/></svg><span>Horario: <span class="ph">por confirmar</span></span></li>
     </ul>
