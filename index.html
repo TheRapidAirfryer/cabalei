@@ -112,6 +112,8 @@ input,textarea{width:100%;font:16px "Nunito Sans",sans-serif;color:var(--ink);ba
 textarea{min-height:90px;resize:vertical}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.adv{display:inline-flex;align-items:center;gap:10px;background:#efe0c4;color:#4a3428;border-radius:12px;padding:10px 14px;margin:0;font-size:16px}
+.adv svg{flex:none;color:#795B48}
 .note{font-size:14px;color:var(--soft);margin-top:12px;min-height:1.4em}
 .contact{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .contact li{display:flex;gap:12px;align-items:center}
@@ -196,6 +198,7 @@ footer small{color:#e8d8c4}
     <div>
       <h2>Haz tu pedido</h2>
       <p style="margin-top:20px">Cuéntanos qué te gustaría pedir y para cuándo, y te confirmamos por WhatsApp. Los pedidos se preparan por encargo.</p>
+      <p class="adv"><svg width="22" height="22"><use href="#clock"/></svg><span>Haz tu pedido con <b>1 o 2 días de anticipación</b>.</span></p>
     </div>
     <form class="panel" id="form" novalidate>
       <div class="two" style="margin-top:-14px">
@@ -219,6 +222,7 @@ footer small{color:#e8d8c4}
       <li><a class="cl" href="https://wa.me/50496062861" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp<b>+504 9606-2861</b></span></a></li>
       <li><a class="cl" href="https://www.instagram.com/r_cabalei/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span>Instagram<b>@r_cabalei</b></span></a></li>
       <li><svg><use href="#pin"/></svg><span>Zona de entrega: <span class="ph">por confirmar</span></span></li>
+      <li><svg><use href="#clock"/></svg><span>Pedidos con 1 o 2 días de anticipación</span></li>
       <li><svg><use href="#clock"/></svg><span>Horario: <span class="ph">por confirmar</span></span></li>
     </ul>
   </div>
@@ -237,6 +241,7 @@ footer small{color:#e8d8c4}
     <div class="step"><button type="button" id="mMinus" aria-label="Menos">−</button><output id="mQty">1</output><button type="button" id="mPlus" aria-label="Más">+</button></div>
     <button class="btn" type="button" id="mAdd"><svg width="20" height="20"><use href="#wa"/></svg>Pedir por WhatsApp</button>
    </div>
+   <p class="small muted" style="margin:10px 0 0">Pide con 1 o 2 días de anticipación.</p>
   </div>
  </div>
 </div>
