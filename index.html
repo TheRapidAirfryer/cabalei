@@ -207,7 +207,7 @@ footer small{color:#e8d8c4}
       <h2>Haz tu pedido</h2>
       <p style="margin-top:20px">Cuéntanos qué te gustaría pedir y para cuándo, y te confirmamos por WhatsApp. Los pedidos se preparan por encargo.</p>
       <p class="adv"><svg width="22" height="22"><use href="#clock"/></svg><span>Haz tu pedido con <b>1 o 2 días de anticipación</b>.</span></p>
-      <p class="adv" style="margin-top:10px"><svg width="22" height="22"><use href="#pin"/></svg><span>Entrega a domicilio: <b>L 20</b></span></p>
+      <p class="adv" style="margin-top:10px"><svg width="22" height="22"><use href="#pin"/></svg><span>Entrega a domicilio: <b>L 70</b></span></p>
       <div class="pay">
         <h3>Formas de pago</h3>
         <p class="muted small" style="margin:4px 0 10px">Transferencia bancaria a cualquiera de estas cuentas:</p>
@@ -235,7 +235,7 @@ footer small{color:#e8d8c4}
     <ul class="contact">
       <li><a class="cl" href="https://wa.me/50496062861" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp<b>+504 9606-2861</b></span></a></li>
       <li><a class="cl" href="https://www.instagram.com/r_cabalei/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span>Instagram<b>@r_cabalei</b></span></a></li>
-      <li><svg><use href="#cart"/></svg><span>Hacemos entrega a domicilio con un costo adicional de L 20.</span></li>
+      <li><svg><use href="#cart"/></svg><span>Hacemos entrega a domicilio con un costo adicional de L 70.</span></li>
     </ul>
   </div>
   <div class="wrap fcopy"><small>© <span id="yr"></span> CABALEI. Todos los derechos reservados.</small></div>
@@ -310,7 +310,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))c
 $('mMinus').onclick=()=>{mq=Math.max(1,mq-1);$('mQty').textContent=mq};
 $('mPlus').onclick=()=>{mq=Math.min(20,mq+1);$('mQty').textContent=mq};
 $('mAdd').onclick=()=>{
- const m=`¡Hola, CABALEI! 👋\nMe gustaría pedir:\n\n🧁 *${mq} × ${cur.n}*\n💰 *Total estimado:* ${H(mq*cur.p)} (+ L 20 si es entrega a domicilio)\n\n¿Me confirman disponibilidad, fecha de entrega y forma de pago? ¡Muchas gracias!`;
+ const m=`¡Hola, CABALEI! 👋\nMe gustaría pedir:\n\n🧁 *${mq} × ${cur.n}*\n💰 *Total estimado:* ${H(mq*cur.p)} (+ L 70 si es entrega a domicilio)\n\n¿Me confirman disponibilidad, fecha de entrega y forma de pago? ¡Muchas gracias!`;
  const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';
  document.body.appendChild(a);a.click();a.remove();closeP()};
 
