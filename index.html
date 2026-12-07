@@ -114,6 +114,14 @@ textarea{min-height:90px;resize:vertical}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .adv{display:flex;width:fit-content;align-items:center;gap:10px;background:#efe0c4;color:#4a3428;border-radius:12px;padding:10px 14px;margin:0;font-size:16px}
 .adv svg{flex:none;color:#795B48}
+.pay{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;max-width:480px}
+.pay h3{font-size:24px}
+#banks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#banks li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}
+#banks li:first-child{border-top:0}
+#banks b{min-width:150px}
+.acct{font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.cp{margin-left:auto;min-height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--brand);background:none;color:var(--brand);font:600 14px "Nunito Sans",sans-serif;cursor:pointer}
 .note{font-size:14px;color:var(--soft);margin-top:12px;min-height:1.4em}
 .contact{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
 .contact li{display:flex;gap:12px;align-items:center}
@@ -200,6 +208,11 @@ footer small{color:#e8d8c4}
       <p style="margin-top:20px">Cuéntanos qué te gustaría pedir y para cuándo, y te confirmamos por WhatsApp. Los pedidos se preparan por encargo.</p>
       <p class="adv"><svg width="22" height="22"><use href="#clock"/></svg><span>Haz tu pedido con <b>1 o 2 días de anticipación</b>.</span></p>
       <p class="adv" style="margin-top:10px"><svg width="22" height="22"><use href="#pin"/></svg><span>Entrega a domicilio: <b>L 20</b></span></p>
+      <div class="pay">
+        <h3>Formas de pago</h3>
+        <p class="muted small" style="margin:4px 0 10px">Transferencia bancaria a cualquiera de estas cuentas:</p>
+        <ul id="banks"></ul>
+      </div>
     </div>
     <form class="panel" id="form" novalidate>
       <div class="two" style="margin-top:-14px">
@@ -267,6 +280,13 @@ const P=[
   alt:'Hogazas de pan de masa madre sobre una rejilla'}
 ];
 const WA='50496062861';
+// CUENTAS DE BANCO: escribe el número de cada cuenta entre las comillas de n:''.
+// Si una cuenta queda vacía, el sitio muestra "te enviamos el número por WhatsApp".
+const BANKS=[
+ {b:'Banco de Occidente',n:''},
+ {b:'BAC',n:''},
+ {b:'Banpaís',n:''}
+];
 const L=n=>'L '+n.toLocaleString('es-HN');
 const H=n=>'L '+n.toLocaleString('es-HN',{minimumFractionDigits:2})+' HNL';
 const q={};P.forEach(x=>q[x.id]=0);
@@ -315,6 +335,8 @@ document.getElementById('form').addEventListener('submit',e=>{e.preventDefault()
  msg.textContent='Se abrió WhatsApp con tu pedido listo. Si no se abrió, escríbenos al +504 9606-2861.'});
 const f=document.getElementById('fecha');const n=new Date();n.setDate(n.getDate()+1);
 f.min=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+document.getElementById('banks').innerHTML=BANKS.map(x=>`<li><b>${x.b}</b>${x.n?`<span class="acct">${x.n}</span><button type="button" class="cp" data-n="${x.n}">Copiar</button>`:'<span class="muted small">Te enviamos el número por WhatsApp al confirmar tu pedido</span>'}</li>`).join('');
+document.getElementById('banks').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.n);b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1500)}catch(_){}});
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
